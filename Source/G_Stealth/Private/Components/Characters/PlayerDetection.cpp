@@ -10,6 +10,7 @@
 #include "Entities/Characters/StealthyGuy.h"
 #include "Components/Characters/PlayerVisibility.h"
 #include "Components/EntityState.h"
+#include <Components/AnimInstance/BaseAnimInstance.h>
 
 // Sets default values for this component's properties
 UPlayerDetection::UPlayerDetection()
@@ -61,7 +62,10 @@ void UPlayerDetection::TickComponent(float DeltaTime, ELevelTick TickType, FActo
 
 	ABaseCharacters* charac = Cast<ABaseCharacters>(this->GetOwner());
 	FVector originSightOfView = charac->GetMesh()->GetSocketLocation(this->SightOfViewOrigin);
+	UBaseAnimInstance* animInstance = Cast<UBaseAnimInstance>(charac->GetMesh()->GetAnimInstance());
+	FRotator currentDeviation = animInstance->MovementState.DirectionDeviation;
 	FRotator directionSightOfView = charac->GetActorForwardVector().Rotation();
+	directionSightOfView -= currentDeviation;
 
 	float distanceToTarget = FVector::Dist(target, originSightOfView);
 
