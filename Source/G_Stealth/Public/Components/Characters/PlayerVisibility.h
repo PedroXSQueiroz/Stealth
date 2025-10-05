@@ -7,7 +7,7 @@
 #include "PlayerVisibility.generated.h"
 
 
-UCLASS( ClassGroup=(Custom), meta=(BlueprintSpawnableComponent) )
+UCLASS( Blueprintable, BlueprintType, ClassGroup=(Custom), meta=(BlueprintSpawnableComponent) )
 class G_STEALTH_API UPlayerVisibility : public UActorComponent
 {
 	GENERATED_BODY()
@@ -15,6 +15,20 @@ class G_STEALTH_API UPlayerVisibility : public UActorComponent
 public:	
 	// Sets default values for this component's properties
 	UPlayerVisibility();
+
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "VISIBILITY")
+	float StandingMultiplier;
+
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "VISIBILITY")
+	float CrouchedMultiplier;
+
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "VISIBILITY")
+	float StandingCoveredMultiplier;
+
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "VISIBILITY")
+	float CrouchedCoveredMultiplier;
+
+	float GetVisibilityMultiplier();
 
 protected:
 	// Called when the game starts

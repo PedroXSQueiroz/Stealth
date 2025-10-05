@@ -3,6 +3,9 @@
 
 #include "Components/Characters/PlayerVisibility.h"
 
+#include "Entities/Characters/StealthyGuy.h"
+#include "Components/Characters/States/SG_CoveredState.h"
+
 // Sets default values for this component's properties
 UPlayerVisibility::UPlayerVisibility()
 {
@@ -30,5 +33,28 @@ void UPlayerVisibility::TickComponent(float DeltaTime, ELevelTick TickType, FAct
 	Super::TickComponent(DeltaTime, TickType, ThisTickFunction);
 
 	// ...
+}
+
+float UPlayerVisibility::GetVisibilityMultiplier()
+{
+	AStealthyGuy* employee = Cast<AStealthyGuy>(this->GetOwner());
+
+	USG_CoveredState* cover = employee->GetComponentByClass<USG_CoveredState>();
+	float stanceWeight = employee->GetStanceWeight();
+
+	if (cover->GetIsStateActive())
+	{
+		return FMath::Lerp(
+			this->CrouchedCoveredMultiplier
+			, this->StandingCoveredMultiplier
+			, stanceWeight
+		);
+	}
+
+	return FMath::Lerp(
+		this->CrouchedMultiplier
+		, this->StandingMultiplier
+		, stanceWeight
+	);
 }
 

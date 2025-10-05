@@ -9,12 +9,16 @@
 /**
  * 
  */
-UCLASS()
+UCLASS(Blueprintable, BlueprintType)
 class G_STEALTH_API UGU_ChasingState : public ULabCharacterState
 {
 	GENERATED_BODY()
 
 public:
+
+	virtual bool CharacterInit(ABaseCharacters* charac) override;
+
+	virtual bool CharacterExit(ABaseCharacters* charac) override;
 
 	virtual void StatefullTick(AActor* actor, float DeltaTime) override;
 

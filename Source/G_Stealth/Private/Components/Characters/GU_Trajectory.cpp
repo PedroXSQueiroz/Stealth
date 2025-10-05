@@ -3,10 +3,13 @@
 
 #include "Components/Characters/GU_Trajectory.h"
 
-#include "SplineComponentVisualizer.h"
+#include <SplineComponentVisualizer.h>
 
 #include <Gameframework/Character.h>
-#include "AIController.h"
+#include <AIController.h>
+
+#include <Components/Characters/PlayerDetection.h>
+
 #include <Components/AnimInstance/BaseAnimInstance.h>
 
 #pragma optimize("", off)
@@ -20,6 +23,10 @@ UGU_Trajectory::UGU_Trajectory()
 void UGU_Trajectory::BeginPlay()
 {
 	this->DetachFromParent(true);
+
+	UPlayerDetection* detection = Cast<UPlayerDetection>( this->GetOwner()->GetComponentByClass(UPlayerDetection::StaticClass()) );
+	detection->OnDetectPlayer.AddDynamic(this, &UGU_Trajectory::FinishWatch);
+	detection->OnStartSearchPlayer.AddDynamic(this, &UGU_Trajectory::FinishWatch);
 }
 
 void UGU_Trajectory::NextPatrolPoint()
@@ -124,6 +131,8 @@ void UGU_Trajectory::ResetWatch()
 
 void UGU_Trajectory::FinishWatch()
 {
+	UE_LOG(LogTemp, Log, TEXT("WATCH FINISHED"))
+	
 	this->OnFinishWatch.Broadcast();
 	this->CurrentWatchIndex = 0;
 	ACharacter* guardCharac = Cast<ACharacter>(this->GetOwner());
@@ -131,6 +140,11 @@ void UGU_Trajectory::FinishWatch()
 
 	UBaseAnimInstance* animInstance = Cast<UBaseAnimInstance>(guardCharac->GetMesh()->GetAnimInstance());
 	animInstance->DesableDesiredForwardRotation();
+
+	if (this->GetWorld()->GetTimerManager().IsTimerActive(WatchFinishHandle))
+	{
+		this->GetWorld()->GetTimerManager().ClearTimer(WatchFinishHandle);
+	}
 }
 
 #if WITH_EDITOR

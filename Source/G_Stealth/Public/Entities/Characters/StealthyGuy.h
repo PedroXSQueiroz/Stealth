@@ -8,6 +8,21 @@
 
 //DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnChangeStance, float, weight);
 
+USTRUCT(BlueprintType)
+struct FDetectionTarget
+{
+	GENERATED_BODY()
+
+public:
+
+	UPROPERTY(BlueprintReadWrite, EditAnywhere)
+	FName SocketName;
+
+	UPROPERTY(BlueprintReadWrite, EditAnywhere)
+	float DetectionFactor;
+
+};
+
 /**
  * 
  */
@@ -34,6 +49,9 @@ public:
 	virtual void Tick(float DeltaTime) override;
 
 	bool GetIsCrouched();
+
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "Detection")
+	TArray<FDetectionTarget> DetectionTargets;
 
 protected:
 	
