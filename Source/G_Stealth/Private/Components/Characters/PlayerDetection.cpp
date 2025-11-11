@@ -60,7 +60,7 @@ void UPlayerDetection::TickComponent(float DeltaTime, ELevelTick TickType, FActo
 	AStealthyGuy* player = Cast<AStealthyGuy>(this->GetWorld()->GetFirstPlayerController()->GetPawn());
 	FVector target = player->GetActorLocation();
 
-	ABaseCharacters* charac = Cast<ABaseCharacters>(this->GetOwner());
+	AGuard* charac = Cast<AGuard>(this->GetOwner());
 	FVector originSightOfView = charac->GetMesh()->GetSocketLocation(this->SightOfViewOrigin);
 	UBaseAnimInstance* animInstance = Cast<UBaseAnimInstance>(charac->GetMesh()->GetAnimInstance());
 	FRotator currentDeviation = animInstance->MovementState.DirectionDeviation;
@@ -212,9 +212,10 @@ void UPlayerDetection::TickComponent(float DeltaTime, ELevelTick TickType, FActo
 		this->CurrentDetectionStatus = EDetectionStatus::ATTACK;
 		this->OnDetectPlayer.Broadcast();
 
-		ABaseCharacters* statefullOwner = Cast<ABaseCharacters>(this->GetOwner());
-		UEntityState* currentState = statefullOwner->GetCurrentEntityState();
+		UEntityState* currentState = charac->GetCurrentEntityState();
 		currentState->ChangeTo(FName("chasing"));
+
+		player->RegisterAttackingGuard(charac);
 		
 		//TODO: LOSE
 		//player->Busted();
@@ -241,6 +242,8 @@ void UPlayerDetection::TickComponent(float DeltaTime, ELevelTick TickType, FActo
 			ABaseCharacters* statefullOwner = Cast<ABaseCharacters>(this->GetOwner());
 			UEntityState* currentState = statefullOwner->GetCurrentEntityState();
 			currentState->ChangeTo(FName("default"));
+
+			player->UnregisterAttackingGuard(charac);
 		}
 	//CHANGE DEFAULT TO SEARCHING
 	else if (this->CurrentDetectionLevel > this->MinDetectionLevel

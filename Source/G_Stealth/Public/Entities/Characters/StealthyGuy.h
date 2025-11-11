@@ -4,9 +4,13 @@
 
 #include "CoreMinimal.h"
 #include "Entities/Characters/BaseCharacters.h"
+#include "Guard.h"
+
 #include "StealthyGuy.generated.h"
 
 //DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnChangeStance, float, weight);
+
+DECLARE_DYNAMIC_MULTICAST_DELEGATE(FOnGetArrested);
 
 USTRUCT(BlueprintType)
 struct FDetectionTarget
@@ -53,13 +57,36 @@ public:
 	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "Detection")
 	TArray<FDetectionTarget> DetectionTargets;
 
+	void RegisterAttackingGuard(AGuard* guard);
+
+	void UnregisterAttackingGuard(AGuard* guard);
+
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "Detection")
+	FOnGetArrested OnGetArrested;
+
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "Detection")
+	float ArrestDecrease{ 0.5 };
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Detection")
+	FRuntimeFloatCurve DetectionByDistance;
+
 protected:
 	
-	void UpdateStanceWeight(float DeltaTime);
+	void UpdateStanceWeight(float DeltaTime); 
 
+	void UpdateArrestedLevel(float DeltaTime);
+
+	UPROPERTY()
 	float StanceWeight{ 1 };
 
+	UPROPERTY()
 	//FIXME: THIS SHOULD BE GETTED FROM PARENT CLASS CHARACTER
-	bool bIsCrouched{ false };
+	bool bIsStealthyCrouched{ false };
+
+	UPROPERTY()
+	float ArrestLevel;
+
+	UPROPERTY()
+	TArray<AGuard*> AttackingGuards;
 	
 };
