@@ -3,6 +3,8 @@
 
 #include "Entities/Characters/StealthyGuy.h"
 
+#include "Components/Characters/PlayerDetection.h"
+
 #pragma optimize("", off)
 void AStealthyGuy::ToggleCrouched()
 {
@@ -10,13 +12,13 @@ void AStealthyGuy::ToggleCrouched()
 	if (!isCrouchedNow) //CROUCH
 	{
 		this->Crouch();
-		this->bIsCrouched = true;
+		this->bIsStealthyCrouched = true;
 		//this->SetupCrouchStandingAnim(false);
 	}
 	else //STAND-UP
 	{
 		this->UnCrouch();
-		this->bIsCrouched = false;
+		this->bIsStealthyCrouched = false;
 		//this->SetupCrouchStandingAnim(true);
 	}
 
@@ -25,9 +27,19 @@ void AStealthyGuy::ToggleCrouched()
 	//this->OnChangeStance.Broadcast(isCrouchedNow ? 0 : 1);
 }
 
+void AStealthyGuy::RegisterAttackingGuard(AGuard* guard)
+{
+	this->AttackingGuards.Add(guard);
+}
+
+void AStealthyGuy::UnregisterAttackingGuard(AGuard* guard)
+{
+	this->AttackingGuards.Remove(guard);
+}
+
 void AStealthyGuy::UpdateStanceWeight(float DeltaTime)
 {
-	if (this->bIsCrouched)
+	if (this->bIsStealthyCrouched)
 	{
 		this->StanceWeight = FMath::Lerp(this->StanceWeight, 0, this->StanceLerpCrouch);
 	}
@@ -35,6 +47,43 @@ void AStealthyGuy::UpdateStanceWeight(float DeltaTime)
 	{
 		this->StanceWeight = FMath::Lerp(this->StanceWeight, 1, this->StanceLerpUncrouch);
 	}
+}
+
+void AStealthyGuy::UpdateArrestedLevel(float DeltaTime)
+{
+	if (this->AttackingGuards.IsEmpty() && this->ArrestLevel > 0)
+	{
+		this->ArrestLevel -= this->ArrestDecrease * DeltaTime;
+
+		if (this->ArrestLevel < 0) 
+		{
+			this->ArrestLevel = 0;
+		}
+	}
+	else if(this->ArrestLevel < 1)
+	{
+		for (AGuard* currentGuard : this->AttackingGuards) 
+		{
+			UPlayerDetection* detection = currentGuard->GetComponentByClass<UPlayerDetection>();
+			float maxDistance = detection->SightOfViewDistance;
+
+			float distanceFromGuard = FVector::Distance(currentGuard->GetActorLocation(), this->GetActorLocation());
+
+			float distanceRate = distanceFromGuard / maxDistance;
+			
+			float arrestIncrease = this->DetectionByDistance.GetRichCurve()->Eval(distanceRate) * DeltaTime;
+
+			this->ArrestLevel += arrestIncrease;
+		}
+
+		if (this->ArrestLevel >= 1) 
+		{
+			this->ArrestLevel = 1;
+
+			this->OnGetArrested.Broadcast();
+		}
+	}
+	
 }
 
 float AStealthyGuy::GetStanceWeight() 
@@ -47,9 +96,11 @@ void AStealthyGuy::Tick(float DeltaTime)
 	Super::Tick(DeltaTime);
 
 	this->UpdateStanceWeight(DeltaTime);
+
+	this->UpdateArrestedLevel(DeltaTime);
 }
 bool AStealthyGuy::GetIsCrouched()
 {
-	return this->bIsCrouched;
+	return this->bIsStealthyCrouched;
 }
 #pragma optimize("", on)
