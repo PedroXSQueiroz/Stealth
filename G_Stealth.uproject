@@ -11,7 +11,8 @@
 			"AdditionalDependencies": [
 				"Lab_Character",
 				"Engine",
-				"AIModule"
+				"AIModule",
+				"UMG"
 			]
 		}
 	],

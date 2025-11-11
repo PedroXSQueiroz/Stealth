@@ -8,7 +8,7 @@ public class G_Stealth : ModuleRules
 	{
 		PCHUsage = PCHUsageMode.UseExplicitOrSharedPCHs;
 	
-		PublicDependencyModuleNames.AddRange(new string[] { "Core", "CoreUObject", "Engine", "InputCore", "EnhancedInput", "Lab_Character", "Lab_Statefull", "AIModule" });
+		PublicDependencyModuleNames.AddRange(new string[] { "Core", "CoreUObject", "Engine", "InputCore", "EnhancedInput", "Lab_Character", "Lab_Statefull", "AIModule", "UMG" });
 
 		PrivateDependencyModuleNames.AddRange(new string[] {
             "UnrealEd", // Required for editor-only functionality
