@@ -12,7 +12,8 @@
 				"Lab_Character",
 				"Engine",
 				"AIModule",
-				"UMG"
+				"UMG",
+				"Lab_Statefull"
 			]
 		}
 	],

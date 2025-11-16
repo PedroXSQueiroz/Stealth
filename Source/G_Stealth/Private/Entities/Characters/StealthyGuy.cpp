@@ -3,6 +3,12 @@
 
 #include "Entities/Characters/StealthyGuy.h"
 
+#include "Kismet/GameplayStatics.h"
+
+#include "GameFramework/PlayerController.h"
+
+#include "Components/EntityState.h"
+
 #include "Components/Characters/PlayerDetection.h"
 
 #pragma optimize("", off)
@@ -37,6 +43,11 @@ void AStealthyGuy::UnregisterAttackingGuard(AGuard* guard)
 	this->AttackingGuards.Remove(guard);
 }
 
+float AStealthyGuy::GetArrestLevel()
+{
+	return this->ArrestLevel;
+}
+
 void AStealthyGuy::UpdateStanceWeight(float DeltaTime)
 {
 	if (this->bIsStealthyCrouched)
@@ -62,6 +73,9 @@ void AStealthyGuy::UpdateArrestedLevel(float DeltaTime)
 	}
 	else if(this->ArrestLevel < 1)
 	{
+		AHUD* currentHud = UGameplayStatics::GetPlayerController(this, 0)->GetHUD();
+		
+		
 		for (AGuard* currentGuard : this->AttackingGuards) 
 		{
 			UPlayerDetection* detection = currentGuard->GetComponentByClass<UPlayerDetection>();
@@ -79,6 +93,8 @@ void AStealthyGuy::UpdateArrestedLevel(float DeltaTime)
 		if (this->ArrestLevel >= 1) 
 		{
 			this->ArrestLevel = 1;
+
+			this->GetCurrentEntityState()->ChangeTo(FName("EndGameState"));
 
 			this->OnGetArrested.Broadcast();
 		}

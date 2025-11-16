@@ -70,6 +70,8 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Detection")
 	FRuntimeFloatCurve DetectionByDistance;
 
+	float GetArrestLevel();
+
 protected:
 	
 	void UpdateStanceWeight(float DeltaTime); 

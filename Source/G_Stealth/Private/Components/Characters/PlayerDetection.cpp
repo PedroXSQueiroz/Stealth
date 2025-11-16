@@ -4,6 +4,7 @@
 #include "Components/Characters/PlayerDetection.h"
 
 #include "Kismet/KismetMathLibrary.h"
+#include "Kismet/GameplayStatics.h"
 
 #include "Components/CapsuleComponent.h"
 
@@ -202,7 +203,6 @@ void UPlayerDetection::TickComponent(float DeltaTime, ELevelTick TickType, FActo
 				this->CurrentDetectionLevel = 0;
 			}
 		}
-
 	}
 
 	//START ATTACKING
