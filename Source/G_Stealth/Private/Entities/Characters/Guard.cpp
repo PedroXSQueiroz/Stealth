@@ -3,3 +3,9 @@
 
 #include "Entities/Characters/Guard.h"
 
+AGuard::AGuard()
+{
+	PrimaryActorTick.bCanEverTick = true;
+	PrimaryActorTick.bStartWithTickEnabled = true;
+
+}

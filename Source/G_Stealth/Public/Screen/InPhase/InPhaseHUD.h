@@ -109,6 +109,9 @@ public:
 	UFUNCTION()
 	void GameOver();
 
+	UFUNCTION()
+	void FinishLevel();
+
 private:
 
 	UPROPERTY()

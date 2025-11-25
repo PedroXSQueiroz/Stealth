@@ -13,5 +13,9 @@ UCLASS()
 class G_STEALTH_API AGuard : public ABaseCharacters
 {
 	GENERATED_BODY()
+
+public:
+
+	AGuard();
 	
 };

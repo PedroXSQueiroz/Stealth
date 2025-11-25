@@ -27,6 +27,8 @@ void UGU_Trajectory::BeginPlay()
 	UPlayerDetection* detection = Cast<UPlayerDetection>( this->GetOwner()->GetComponentByClass(UPlayerDetection::StaticClass()) );
 	detection->OnDetectPlayer.AddDynamic(this, &UGU_Trajectory::FinishWatch);
 	detection->OnStartSearchPlayer.AddDynamic(this, &UGU_Trajectory::FinishWatch);
+
+	this->SyncPoints();
 }
 
 void UGU_Trajectory::NextPatrolPoint()
@@ -75,6 +77,17 @@ void UGU_Trajectory::DebugPatrolPoints()
 				FColor::Red
 			);
 		}
+
+		FString currentPatrolDebug = FString::Printf(TEXT("Patrol: %i, Watch: %i"), this->CurrentPointIndex, this->CurrentWatchIndex);
+
+		DrawDebugString(
+			GetWorld(),
+			this->GetOwner()->GetActorLocation(),
+			currentPatrolDebug,
+			NULL,
+			FColor::Yellow,
+			0
+		);
 	}
 }
 
@@ -147,7 +160,6 @@ void UGU_Trajectory::FinishWatch()
 	}
 }
 
-#if WITH_EDITOR
 void UGU_Trajectory::SyncPoints()
 {
 	int pointsCount = this->GetNumberOfSplinePoints();
@@ -258,6 +270,5 @@ void UGU_Trajectory::PostEditChangeProperty(FPropertyChangedEvent& PropertyChang
 	UE_LOG(LogTemp, Log, TEXT("EDITED: %s"), *PropertyName.ToString());
 
 }
-#endif
 
 #pragma optimize("", on)

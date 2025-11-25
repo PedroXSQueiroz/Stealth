@@ -100,17 +100,12 @@ public:
 	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "Points")
 	FPointPatrolData SelectedPatrolPoint;
 
-#if WITH_EDITOR
-	
-
 	virtual void PostEditChangeProperty(FPropertyChangedEvent& PropertyChangedEvent) override;
 	void UpdateSeletedPatrolPoint();
 
 protected:
 	
 	void SyncPoints();
-
-#endif
 
 	UPROPERTY()
 	int CurrentPointIndex{ 0 };

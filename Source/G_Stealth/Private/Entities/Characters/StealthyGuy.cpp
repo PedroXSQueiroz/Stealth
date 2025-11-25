@@ -119,4 +119,12 @@ bool AStealthyGuy::GetIsCrouched()
 {
 	return this->bIsStealthyCrouched;
 }
+
+void AStealthyGuy::FinishLevel() 
+{
+	UEntityState* currentState = UEntityState::GetCurrentState(this);
+	currentState->ChangeTo(FName("FinishLevel"));
+	this->OnFinishLevel.Broadcast();
+
+}
 #pragma optimize("", on)

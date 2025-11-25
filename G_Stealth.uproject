@@ -13,7 +13,8 @@
 				"Engine",
 				"AIModule",
 				"UMG",
-				"Lab_Statefull"
+				"Lab_Statefull",
+				"CoreUObject"
 			]
 		}
 	],

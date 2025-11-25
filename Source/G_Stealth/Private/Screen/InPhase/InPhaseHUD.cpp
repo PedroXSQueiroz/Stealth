@@ -34,6 +34,7 @@ void AInPhaseHUD::BeginPlay()
 
 					AStealthyGuy* sg = Cast<AStealthyGuy>(GetWorld()->GetFirstPlayerController()->GetPawn());
 					sg->OnGetArrested.AddDynamic(this, &AInPhaseHUD::GameOver);
+					sg->OnFinishLevel.AddDynamic(this, &AInPhaseHUD::FinishLevel);
 
 					return;
 				}
@@ -141,7 +142,14 @@ void AInPhaseHUD::FinishedFadeOut()
 }
 void AInPhaseHUD::GameOver()
 {
-	TArray<USG_ScreenState*> screens;
+	UEntityState* currentState = UEntityState::GetCurrentState(this);
+
+	if (currentState) 
+	{
+		currentState->ChangeTo(FName("GameOver"));
+	}
+	
+	/*TArray<USG_ScreenState*> screens;
 	this->GetComponents<USG_ScreenState>(screens);
 
 	for (USG_ScreenState* currentScreen : screens) 
@@ -151,7 +159,17 @@ void AInPhaseHUD::GameOver()
 			currentScreen->ChangeTo(FName("GameOver"));
 			return;
 		}
-	}
+	}*/
 
+}
+
+void AInPhaseHUD::FinishLevel() 
+{
+	UEntityState* currentState = UEntityState::GetCurrentState(this);
+
+	if (currentState)
+	{
+		currentState->ChangeTo(FName("FinishLevel"));
+	}
 }
 #pragma optimize("", on)

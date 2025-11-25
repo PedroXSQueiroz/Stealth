@@ -12,6 +12,8 @@
 
 DECLARE_DYNAMIC_MULTICAST_DELEGATE(FOnGetArrested);
 
+DECLARE_DYNAMIC_MULTICAST_DELEGATE(FOnFinishLevel);
+
 USTRUCT(BlueprintType)
 struct FDetectionTarget
 {
@@ -65,12 +67,18 @@ public:
 	FOnGetArrested OnGetArrested;
 
 	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "Detection")
+	FOnFinishLevel OnFinishLevel;
+
+	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "Detection")
 	float ArrestDecrease{ 0.5 };
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Detection")
 	FRuntimeFloatCurve DetectionByDistance;
 
 	float GetArrestLevel();
+
+	UFUNCTION(BlueprintCallable)
+	void FinishLevel();
 
 protected:
 	
