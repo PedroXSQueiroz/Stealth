@@ -12,6 +12,8 @@
 
 #include "Components/TimelineComponent.h"
 
+#include <Screens/HudWithInteractionLabel.h>
+
 #include "Screen/InPhase/InPhaseWidget.h"
 #include <Entities/Characters/StealthyGuy.h>
 
@@ -49,7 +51,7 @@ public:
  * 
  */
 UCLASS()
-class G_STEALTH_API AInPhaseHUD : public AHUD
+class G_STEALTH_API AInPhaseHUD : public AHUD, public IHudWithInteractionLabel
 {
 	GENERATED_BODY()
 

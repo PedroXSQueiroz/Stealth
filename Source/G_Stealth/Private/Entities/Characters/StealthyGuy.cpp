@@ -8,6 +8,7 @@
 #include "GameFramework/PlayerController.h"
 
 #include "Components/EntityState.h"
+#include "Components/AnimInstance/BaseAnimInstance.h"
 
 #include "Components/Characters/PlayerDetection.h"
 
@@ -19,6 +20,7 @@ void AStealthyGuy::ToggleCrouched()
 	{
 		this->Crouch();
 		this->bIsStealthyCrouched = true;
+
 		//this->SetupCrouchStandingAnim(false);
 	}
 	else //STAND-UP
@@ -27,6 +29,12 @@ void AStealthyGuy::ToggleCrouched()
 		this->bIsStealthyCrouched = false;
 		//this->SetupCrouchStandingAnim(true);
 	}
+	
+	UBaseAnimInstance* anim = Cast<UBaseAnimInstance>(this->GetMesh()->GetAnimInstance());
+	anim->SetParamEnabled(FName("TurnFastLeft"), !this->bIsStealthyCrouched);
+	anim->SetParamEnabled(FName("TurnFastRight"), !this->bIsStealthyCrouched);
+	anim->SetParamEnabled(FName("TurnSlowRight"), !this->bIsStealthyCrouched);
+	anim->SetParamEnabled(FName("TurnSlowLeft"), !this->bIsStealthyCrouched);
 
 	//this->IsCrouched = !this->IsCrouched;
 
@@ -126,5 +134,13 @@ void AStealthyGuy::FinishLevel()
 	currentState->ChangeTo(FName("FinishLevel"));
 	this->OnFinishLevel.Broadcast();
 
+}
+void AStealthyGuy::AddKey(FName keyName)
+{
+	this->Keys.Add(keyName);
+}
+bool AStealthyGuy::HasKey(FName keyName)
+{
+	return this->Keys.Contains(keyName);
 }
 #pragma optimize("", on)

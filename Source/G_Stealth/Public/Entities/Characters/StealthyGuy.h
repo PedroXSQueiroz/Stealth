@@ -80,6 +80,12 @@ public:
 	UFUNCTION(BlueprintCallable)
 	void FinishLevel();
 
+	UFUNCTION(BlueprintCallable)
+	void AddKey(FName keyName);
+
+	UFUNCTION(BlueprintCallable)
+	bool HasKey(FName keyName);
+
 protected:
 	
 	void UpdateStanceWeight(float DeltaTime); 
@@ -98,5 +104,8 @@ protected:
 
 	UPROPERTY()
 	TArray<AGuard*> AttackingGuards;
+
+	UPROPERTY()
+	TArray<FName> Keys;
 	
 };
